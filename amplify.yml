@@ -1,0 +1,24 @@
+version: 1
+backend:
+  phases:
+    build:
+      commands:
+        - npm ci
+        - npx ampx pipeline-deploy --branch $AWS_BRANCH --app-id $AWS_APP_ID --outputs-out-dir front-end/profilesapp
+
+frontend:
+  phases:
+    preBuild:
+      commands:
+        - npm --prefix front-end/profilesapp ci
+    build:
+      commands:
+        - npm --prefix front-end/profilesapp run build
+  artifacts:
+    baseDirectory: front-end/profilesapp/dist
+    files:
+      - "**/*"
+  cache:
+    paths:
+      - node_modules/**/*
+      - front-end/profilesapp/node_modules/**/*
